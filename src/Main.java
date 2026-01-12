@@ -1,19 +1,25 @@
-import java.util.ArrayList;
-import java.util.List;
+import human.Human;
+import human.Shirt;
+import human.Underwear;
 
 public class Main {
     public static void main(String[] args) {
-        List<Dice> dices = new ArrayList<>();
-        Coin myCoin = new Coin(0.50);
-        dices.add(new D6());
-        dices.add(new D20());
-        dices.add(myCoin);
-        for (int i = 0; i < 10; i++) {
-            dices.add(new TrickD6());
-        }
-        for (Dice dice : dices) {
-            System.out.println(dice.roll());
-        }
+        Human bob = new Human("Bob");
+        System.out.println(bob);
+        bob.wear(new Underwear());
+        bob.wear(new Shirt());
+        System.out.println(bob);
+
+        Human britney = new Human("Britney");
+        System.out.println(britney);
+
+        britney.harvest("Coeur");
+        System.out.println(britney);
+        britney.transplant(bob.harvest("Coeur"));
+
+
+        System.out.println(britney);
+        System.out.println(bob);
 
     }
 }
