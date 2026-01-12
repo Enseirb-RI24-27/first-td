@@ -6,7 +6,7 @@ public class TrickD6 extends D6 {
     }
 
     @Override
-    public int roll() {
-        return this.getNbSides() - new Random().nextInt(2);
+    protected int rollExtended(final int rollValue) {
+        return this.getNbSides() - (rollValue % 2);
     }
 }

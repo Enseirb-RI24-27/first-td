@@ -7,9 +7,11 @@ public abstract class Dice {
         this.nbSides = Math.max(2, nbSides);
     }
 
-    public int roll() {
-        return new Random().nextInt(this.nbSides) + 1;
+    public final int roll() {
+        return this.rollExtended(new Random().nextInt(this.nbSides) + 1);
     }
+
+    protected abstract int rollExtended(int rollValue);
 
     @Override
     public boolean equals(final Object object) {
